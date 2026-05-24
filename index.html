@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amikom Eco-Smart Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --amikom-purple: #5B2C6F;
+            --amikom-purple-light: #7D3C98;
+            --eco-green: #2ECC71;
+            --eco-green-dark: #27AE60;
+            --dark-bg: #1A1A24;
+            --light-card: #252538;
+            --text-color: #F5F5F7;
+            --text-muted: #B2B2C2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: linear-gradient(135deg, var(--amikom-purple), #34193F);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--eco-green);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area i {
+            font-size: 2rem;
+            color: var(--eco-green);
+        }
+
+        .logo-title h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-title p {
+            font-size: 0.8rem;
+            color: var(--eco-green);
+        }
+
+        /* --- HERO ECO STATS --- */
+        .hero-stats {
+            background: linear-gradient(to bottom, rgba(91, 44, 111, 0.2), transparent);
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1-fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--light-card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid var(--amikom-purple-light);
+            transition: transform 0.3s;
+        }
+
+        .stat-card.eco {
+            border-left: 4px solid var(--eco-green);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--eco-green);
+        }
+
+        .stat-card h3 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            padding: 20px 5% 80px 5%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+
+        /* --- FORM PANEL (CRU) --- */
+        .form-panel {
+            background: var(--light-card);
+            padding: 25px;
+            border-radius: 16px;
+            height: fit-content;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .form-panel h2 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: var(--eco-green);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--amikom-purple-light);
+            box-shadow: 0 0 8px rgba(125, 60, 152, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--amikom-purple);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--amikom-purple-light);
+            box-shadow: 0 4px 15px rgba(125, 60, 152, 0.4);
+        }
+
+        .btn-secondary {
+            background: #444;
+            margin-top: 10px;
+        }
+        .btn-secondary:hover { background: #555; }
+
+        /* --- BOOK DISPLAY PANEL --- */
+        .display-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .search-filter-bar {
+            background: var(--light-card);
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--eco-green);
+            color: var(--dark-bg);
+            font-weight: 600;
+            border-color: var(--eco-green);
+        }
+
+        /* --- BOOK CARDS GRID --- */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: var(--light-card);
+            border-radius: 14px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-digital { background: rgba(46, 204, 113, 0.2); color: var(--eco-green); }
+        .badge-fisik { background: rgba(125, 60, 152, 0.2); color: var(--amikom-purple-light); }
+
+        .book-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            padding-right: 70px;
+            color: #fff;
+        }
+
+        .book-info .author {
+            font-size: 0.85rem;
+            color: var(--eco-green);
+            margin-bottom: 15px;
+        }
+
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 12px;
+            margin-top: 15px;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-edit { background: rgba(255, 193, 7, 0.15); color: #ffc107; }
+        .btn-edit:hover { background: #ffc107; color: #000; }
+
+        .btn-delete { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+        .btn-delete:hover { background: #e74c3c; color: #fff; }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-area">
+            <i class="fa-solid fa-leaf"></i>
+            <div class="logo-title">
+                <h1>AMIKOM Eco-Library</h1>
+                <p>Creative & Sustainable Learning</p>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-stats">
+        <div class="stat-card">
+            <i class="fa-solid fa-book"></i>
+            <h3 id="stat-total-buku">0</h3>
+            <p>Total Koleksi Buku</p>
+        </div>
+        <div class="stat-card eco">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <h3 id="stat-buku-digital">0</h3>
+            <p>E-Book (Paperless)</p>
+        </div>
+        <div class="stat-card eco">
+            <i class="fa-solid fa-tree"></i>
+            <h3 id="stat-pohon-selamat">0 kg</h3>
+            <p>Estimasi Kertas Dihemat</p>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <aside class="form-panel">
+            <h2 id="form-panel-title"><i class="fa-solid fa-plus-circle"></i> Tambah Buku Baru</h2>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+                
+                <div class="form-group">
+                    <label for="book-title">Judul Buku</label>
+                    <input type="text" id="book-title" required placeholder="Contoh: UI/UX Design System">
+                </div>
+
+                <div class="form-group">
+                    <label for="book-author">Penulis / Kontributor</label>
+                    <input type="text" id="book-author" required placeholder="Nama penulis">
+                </div>
+
+                <div class="form-group">
+                    <label for="book-category">Kategori Ilmu</label>
+                    <select id="book-category">
+                        <option value="Teknologi">Teknologi & Komputer</option>
+                        <option value="Desain">Desain Kreatif & 3D</option>
+                        <option value="Bisnis">Bisnis & Startup</option>
+                        <option value="Lingkungan">Sains & Lingkungan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="book-type">Tipe Layanan Berkelanjutan</label>
+                    <select id="book-type">
+                        <option value="Digital">E-Book Digital (0 Lembar Kertas)</option>
+                        <option value="Fisik">Buku Fisik (Donasi / Ramah Lingkungan)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="book-year">Tahun Terbit</label>
+                    <input type="number" id="book-year" required min="1900" max="2026" value="2026">
+                </div>
+
+                <button type="submit" class="btn" id="btn-submit">
+                    <i class="fa-solid fa-save"></i> Simpan ke Sistem
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-cancel" style="display: none;">
+                    Batal Edit
+                </button>
+            </form>
+        </aside>
+
+        <main class="display-panel">
+            
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Cari judul buku atau penulis di Amikom...">
+                </div>
+                <div class="filter-options">
+                    <button class="filter-btn active" onclick="filterCategory('Semua', this)">Semua</button>
+                    <button class="filter-btn" onclick="filterCategory('Teknologi', this)">Teknologi</button>
+                    <button class="filter-btn" onclick="filterCategory('Desain', this)">Desain</button>
+                    <button class="filter-btn" onclick="filterCategory('Digital', this)">E-Book Only</button>
+                </div>
+            </div>
+
+            <div class="books-grid" id="books-container">
+                </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Data Dummy Awal jika LocalStorage kosong
+        const initialBooks = [
+            { id: "1", title: "Immersive Web dengan Three.js & GSAP", author: "Hasan", category: "Teknologi", type: "Digital", year: 2026 },
+            { id: "2", title: "Panduan Eco-Design & Sustainable Branding", author: "Amikom Creative Tech", category: "Desain", type: "Digital", year: 2025 },
+            { id: "3", title: "Katalog Penghijauan Kampus Hijau", author: "BEM Amikom", category: "Lingkungan", type: "Fisik", year: 2024 }
+        ];
+
+        // Ambil data dari LocalStorage atau pakai data dummy awal
+        let books = JSON.parse(localStorage.getItem('amikom_books')) || initialBooks;
+        let currentFilter = "Semua";
+
+        // Selector DOM Elements
+        const booksContainer = document.getElementById('books-container');
+        const bookForm = document.getElementById('book-form');
+        const bookIdInput = document.getElementById('book-id');
+        const bookTitleInput = document.getElementById('book-title');
+        const bookAuthorInput = document.getElementById('book-author');
+        const bookCategorySelect = document.getElementById('book-category');
+        const bookTypeSelect = document.getElementById('book-type');
+        const bookYearInput = document.getElementById('book-year');
+        
+        const formPanelTitle = document.getElementById('form-panel-title');
+        const btnSubmit = document.getElementById('btn-submit');
+        const btnCancel = document.getElementById('btn-cancel');
+
+        // --- MANAJEMEN APLIKASI / RENDER ENGINE ---
+        function updateDashboardStats() {
+            const total = books.length;
+            const digital = books.filter(b => b.type === "Digital").length;
+            // Anggap tiap 1 buku digital menghemat sekitar 0.5kg kertas/pohon
+            const paperSaved = (digital * 0.5).toFixed(1);
+
+            document.getElementById('stat-total-buku').innerText = total;
+            document.getElementById('stat-buku-digital').innerText = digital;
+            document.getElementById('stat-pohon-selamat').innerText = `${paperSaved} kg`;
+        }
+
+        function renderBooks(dataToRender = books) {
+            booksContainer.innerHTML = "";
+
+            if (dataToRender.length === 0) {
+                booksContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-book-open"></i>
+                        <p>Belum ada koleksi buku terdaftar untuk kriteria ini.</p>
+                    </div>`;
+                return;
+            }
+
+            dataToRender.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                
+                const badgeClass = book.type === 'Digital' ? 'badge-digital' : 'badge-fisik';
+                const iconType = book.type === 'Digital' ? 'fa-tablet-screen-button' : 'fa-book-bookmark';
+
+                card.innerHTML = `
+                    <div>
+                        <span class="book-badge ${badgeClass}">
+                            <i class="fa-solid ${iconType}"></i> ${book.type}
+                        </span>
+                        <div class="book-info">
+                            <h3>${book.title}</h3>
+                            <div class="author">Oleh: ${book.author}</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="book-meta">
+                            <span><i class="fa-solid fa-layer-group"></i> ${book.category}</span>
+                            <span><i class="fa-solid fa-calendar"></i> ${book.year}</span>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-action btn-edit" onclick="editBook('${book.id}')">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deleteBook('${book.id}')">
+                                <i class="fa-solid fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+                booksContainer.appendChild(card);
+            });
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('amikom_books', JSON.stringify(books));
+            updateDashboardStats();
+        }
+
+        // --- OPERASI CRUD ---
+
+        // 1. CREATE & UPDATE (Handler Form)
+        bookForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const id = bookIdInput.value;
+            const title = bookTitleInput.value.trim();
+            const author = bookAuthorInput.value.trim();
+            const category = bookCategorySelect.value;
+            const type = bookTypeSelect.value;
+            const year = parseInt(bookYearInput.value);
+
+            if (id) {
+                // Skenario UPDATE data lama
+                const index = books.findIndex(b => b.id === id);
+                if (index !== -1) {
+                    books[index] = { id, title, author, category, type, year };
+                }
+                resetForm();
+            } else {
+                // Skenario CREATE data baru
+                const newBook = {
+                    id: Date.now().toString(), // Generate Unique ID berbasis timestamp
+                    title,
+                    author,
+                    category,
+                    type,
+                    year
+                };
+                books.unshift(newBook); // Tambahkan ke baris paling atas
+            }
+
+            saveToStorage();
+            applyFilterAndSearch();
+        });
+
+        // 2. READ (Mengisi Form untuk di Edit)
+        window.editBook = function(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+
+            bookIdInput.value = book.id;
+            bookTitleInput.value = book.title;
+            bookAuthorInput.value = book.author;
+            bookCategorySelect.value = book.category;
+            bookTypeSelect.value = book.type;
+            bookYearInput.value = book.year;
+
+            formPanelTitle.innerHTML = `<i class="fa-solid fa-edit"></i> Edit Data Buku`;
+            btnSubmit.innerHTML = `<i class="fa-solid fa-check"></i> Perbarui Data`;
+            btnCancel.style.display = "block";
+            
+            // Scroll otomatis ke area form jika di mobile device
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // 3. DELETE
+        window.deleteBook = function(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus buku ramah lingkungan ini dari arsip?")) {
+                books = books.filter(b => b.id !== id);
+                saveToStorage();
+                applyFilterAndSearch();
+                
+                // Jika sedang mengedit buku yang dihapus, batalkan proses edit
+                if (bookIdInput.value === id) resetForm();
+            }
+        };
+
+        // Reset state Form Keadaan Semula
+        function resetForm() {
+            bookIdInput.value = "";
+            bookForm.reset();
+            formPanelTitle.innerHTML = `<i class="fa-solid fa-plus-circle"></i> Tambah Buku Baru`;
+            btnSubmit.innerHTML = `<i class="fa-solid fa-save"></i> Simpan ke Sistem`;
+            btnCancel.style.display = "none";
+        }
+
+        btnCancel.addEventListener('click', resetForm);
+
+        // --- FILTER & REALTIME SEARCH ---
+        const searchInput = document.getElementById('search-input');
+        
+        searchInput.addEventListener('input', applyFilterAndSearch);
+
+        window.filterCategory = function(category, element) {
+            // Ubah UI Active Button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            
+            currentFilter = category;
+            applyFilterAndSearch();
+        };
+
+        function applyFilterAndSearch() {
+            const keyword = searchInput.value.toLowerCase().trim();
+            
+            let filteredResults = books.filter(book => {
+                // Filter kategori / tipe digital
+                const matchesCategory = 
+                    currentFilter === "Semua" || 
+                    book.category === currentFilter || 
+                    (currentFilter === "Digital" && book.type === "Digital");
+
+                // Filter search input text
+                const matchesKeyword = 
+                    book.title.toLowerCase().includes(keyword) || 
+                    book.author.toLowerCase().includes(keyword);
+
+                return matchesCategory && matchesKeyword;
+            });
+
+            renderBooks(filteredResults);
+        }
+
+        // Jalankan Pertama Kali Saat Halaman Dimuat
+        updateDashboardStats();
+        renderBooks();
+    </script>
+</body>
+</html>
